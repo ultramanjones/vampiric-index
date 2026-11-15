@@ -412,15 +412,12 @@
       data.anchors.forEach(anchor => { const card = makeElement("article", "escape-anchor"); card.append(makeElement("strong", "", anchor.value), makeElement("p", "", anchor.label), makeElement("p", "", anchor.detail)); anchors.append(card); });
       target.append(anchors);
 
-      const chartPanel = makeElement("section", "escape-chart"); chartPanel.append(makeElement("h3", "", "The low-bar escape has moved—but remains far above ordinary retirement savings"), makeElement("p", "", data.history_note));
-      const chart = svgElement("svg", { viewBox: "0 0 720 280", role: "img", "aria-label": "Historical portfolio needed after average retired-worker Social Security benefit, in 2025 dollars" });
-      const values = data.history.map(point => point[1]); const years = data.history.map(point => point[0]); const min = Math.floor(Math.min(...values) / 100000) * 100000; const max = Math.ceil(Math.max(...values) / 100000) * 100000;
-      const x = year => 58 + (year - Math.min(...years)) / (Math.max(...years) - Math.min(...years)) * 636; const y = value => 224 - (value - min) / (max - min) * 174;
-      [min, (min + max) / 2, max].forEach(value => { chart.append(svgElement("line", { x1: 58, x2: 694, y1: y(value), y2: y(value), stroke: "#493654", "stroke-width": 1 })); const label = svgElement("text", { x: 8, y: y(value) + 4, fill: "#bcaec4", "font-size": 11 }); label.textContent = `$${(value / 1000000).toFixed(1)}M`; chart.append(label); });
-      chart.append(svgElement("polyline", { points: data.history.map(([year, value]) => `${x(year).toFixed(1)},${y(value).toFixed(1)}`).join(" "), fill: "none", stroke: "#f0e7f4", "stroke-width": 3, "stroke-linejoin": "round", "stroke-linecap": "round" }));
-      data.history.forEach(([year, value]) => chart.append(svgElement("circle", { cx: x(year), cy: y(value), r: 2.4, fill: "#c77ed2" })));
-      [[58, Math.min(...years)], [650, Math.max(...years)]].forEach(([xPos, labelValue]) => { const label = svgElement("text", { x: xPos, y: 251, fill: "#bcaec4", "font-size": 11 }); label.textContent = labelValue; chart.append(label); });
-      chartPanel.append(chart, makeElement("p", "history-note", data.history_label)); target.append(chartPanel);
+      const gapPanel = makeElement("section", "escape-chart");
+      gapPanel.append(makeElement("h3", "", "The number that matters today: the remaining gap after guaranteed income"));
+      gapPanel.append(makeElement("p", "", "For a single retired worker, the national $54,104 proxy minus the current average Social Security benefit leaves $29,252 that investments must produce every year. At a 3.5% draw, that is $835,771—plus a paid-off home."));
+      gapPanel.append(makeElement("pre", "escape-formula", "$54,104 annual life after the home is paid off\n− $24,852 average Social Security\n= $29,252 yearly gap\n\n$29,252 ÷ 3.5% = $835,771 invested"));
+      gapPanel.append(makeElement("p", "history-note", "The historical chart was removed because it held today’s $54,104 budget constant in 2025 dollars while Social Security rose. That made the remaining portfolio gap fall. It was not a real chart of what life cost in each year, and it made the page say something it could not prove."));
+      target.append(gapPanel);
 
       target.append(makeElement("h3", "section-title", "What each household still needs after the home is paid off"));
       const tableWrap = makeElement("div", "escape-table-wrap"); const table = makeElement("table", "escape-table");
