@@ -72,6 +72,22 @@
     .watch-phase h3 { margin: 0; color: #f0d5d5; font-size: .92rem; } .watch-phase p { margin: .35rem 0; color: var(--muted); font-size: .77rem; line-height: 1.4; }
     .watch-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; margin-top: 1.2rem; }
     .watch-metric { padding: .75rem; border: 1px solid var(--line); background: #0d0d12; } .watch-metric strong, .watch-metric span { display:block; } .watch-metric strong { color:#e9c4c4; font:.7rem/1.35 ui-monospace,monospace; } .watch-metric span { margin-top:.35rem; font:.95rem/1.25 ui-monospace,monospace; }
+    .escape-shell { margin: 1rem 0 3rem; padding: clamp(1rem, 3vw, 2rem); border: 1px solid #5d3b78; background: linear-gradient(135deg, #21112d, #100d10 64%); box-shadow: 0 1.5rem 4rem #0008; }
+    .escape-head { border-bottom: 1px solid #513c5f; padding-bottom: 1rem; }
+    .escape-head h2 { margin: .3rem 0 .6rem; font-size: clamp(1.7rem, 4vw, 3rem); }
+    .escape-reading { max-width: 56rem; margin: 0; color: #ddd0e5; font-size: 1.08rem; line-height: 1.5; }
+    .escape-grid, .escape-tier-grid, .escape-anchor-grid { display: grid; gap: .75rem; margin: 1.2rem 0; }
+    .escape-grid { grid-template-columns: 1.1fr .9fr; } .escape-tier-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } .escape-anchor-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .escape-card, .escape-tier, .escape-anchor, .escape-chart, .escape-table-wrap { padding: .9rem; border: 1px solid #4e3b59; background: #0f0c14; }
+    .escape-card h3, .escape-chart h3 { margin: 0 0 .45rem; color: #eddff4; font-size: 1rem; }
+    .escape-card p, .escape-tier p, .escape-anchor p, .escape-chart p { margin: .35rem 0; color: var(--muted); font-size: .83rem; line-height: 1.4; }
+    .escape-budget { display:flex; justify-content:space-between; gap:.8rem; padding:.65rem 0; border-top:1px solid #372a40; } .escape-budget:first-of-type { border-top:0; } .escape-budget strong { color:#f0d8f5; font:700 .9rem/1.2 ui-monospace,monospace; text-align:right; }
+    .escape-tier { min-height: 16rem; border-top-width: 5px; } .escape-tier.red { border-top-color:#bd2d2d; } .escape-tier.amber { border-top-color:#bf7a2d; } .escape-tier.blue { border-top-color:#3283c9; } .escape-tier.indigo { border-top-color:#6d55bd; } .escape-tier.violet { border-top-color:#a24bbe; }
+    .escape-tier .level, .escape-tier .verdict { display:block; color:#e9d5ed; font:700 .65rem/1.2 ui-monospace,monospace; letter-spacing:.08em; } .escape-tier h3 { margin:.45rem 0; color:#fff; font-size:1rem; } .escape-tier .verdict { margin-top:.8rem; color:#edbce8; }
+    .escape-anchor strong { display:block; color:#f0d8f5; font:700 1.12rem/1.2 ui-monospace,monospace; }
+    .escape-chart svg { display:block; width:100%; height:auto; margin-top:.8rem; border:1px solid #493654; background:#0a0910; }
+    .escape-table { width:100%; border-collapse:collapse; font-size:.8rem; } .escape-table th, .escape-table td { padding:.55rem; border-bottom:1px solid #372a40; text-align:left; vertical-align:top; } .escape-table th { color:#e9d5ed; font:.65rem/1.3 ui-monospace,monospace; letter-spacing:.05em; } .escape-table td:not(:first-child) { font-family:ui-monospace,monospace; color:#f0d8f5; }
+    .escape-sources a { color:#e7bde9; } .escape-formula { margin:0; padding:.75rem; overflow:auto; color:#ded3e4; background:#0a0910; font:.75rem/1.55 ui-monospace,monospace; white-space:pre-wrap; }
     .methodology-sheet { max-width: 56rem; margin: 1rem auto 3rem; padding: clamp(1.2rem, 4vw, 2.5rem); border: 1px solid var(--line); background: #120e12; color: var(--muted); line-height: 1.6; }
     .methodology-sheet h2, .methodology-sheet h3 { color: #f0d5d5; }
     .notice { border: 1px solid var(--line); border-left: 4px solid var(--blood); padding: .85rem 1rem; color: var(--muted); background: #120e12cc; font-size: .9rem; }
@@ -144,6 +160,7 @@
     .dispatch a { color: #e1b0b0; font-weight: 700; text-decoration-color: var(--blood); }
     .dispatch-meta { margin-top: .35rem; color: var(--muted); font: .72rem/1.35 ui-monospace, monospace; }
     footer { padding-top: .5rem; padding-bottom: 2.5rem; color: #77727b; font-size: .8rem; text-align: center; }
+    @media (max-width: 760px) { .escape-grid, .escape-tier-grid, .escape-anchor-grid { grid-template-columns: 1fr; } .escape-tier { min-height: 0; } .escape-table-wrap { overflow-x: auto; } }
     @media (max-width: 640px) { .masthead, main, footer { padding-inline: 1rem; } .summary { grid-template-columns: repeat(2, 1fr); } .drawer { padding: 1rem; } .phase-progress, .metric-list, .safety-grid, .watch-phase-grid, .watch-metrics { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -156,6 +173,7 @@
     <nav class="top-tabs" aria-label="Dashboard views">
       <button class="top-tab active" type="button" data-view="map">Global Map</button>
       <button class="top-tab" type="button" data-view="watch">US Transmission Engine</button>
+      <button class="top-tab" type="button" data-view="threshold">Parasite vs Host Threshold</button>
       <button class="top-tab" type="button" data-view="journal">Journal</button>
       <button class="top-tab" type="button" data-view="methodology">Methodology</button>
     </nav>
@@ -180,6 +198,12 @@
   <main id="watch-view" class="view" hidden>
     <p class="watch-lede">A U.S.-only stress map: household extraction, buffer failure, weak-company credit stress, and institutional liquidity.</p>
     <section id="us-watch" class="watch-shell" aria-live="polite"></section>
+  </main>
+
+  <main id="threshold-view" class="view" hidden>
+    <section id="host-escape" class="escape-shell" aria-live="polite">
+      <p class="notice">Loading household escape-threshold data…</p>
+    </section>
   </main>
 
   <main id="journal-view" class="view" hidden>
@@ -361,8 +385,52 @@
       }
     }
 
+    function renderHostEscape(data) {
+      const target = document.getElementById("host-escape");
+      target.replaceChildren();
+      if (!data || !Array.isArray(data.tiers) || !Array.isArray(data.history)) {
+        target.append(makeElement("p", "notice", "The household escape-threshold data is temporarily unavailable."));
+        return;
+      }
+      const head = makeElement("header", "escape-head");
+      head.append(makeElement("p", "eyebrow", `U.S. household model · current baseline ${data.as_of}`), makeElement("h2", "", data.title), makeElement("p", "escape-reading", data.reading));
+      target.append(head);
+
+      const topGrid = makeElement("div", "escape-grid");
+      const budgetCard = makeElement("article", "escape-card"); budgetCard.append(makeElement("h3", "", "The line: ordinary life without labor or borrowing"));
+      data.budgets.forEach(budget => { const row = makeElement("div", "escape-budget"); const copy = makeElement("span", "", budget.label); copy.title = budget.detail; row.append(copy, makeElement("strong", "", `$${Number(budget.annual_dollars).toLocaleString()} / yr`)); budgetCard.append(row); });
+      const formulaCard = makeElement("article", "escape-card"); formulaCard.append(makeElement("h3", "", "The extraction-escape test")); formulaCard.append(makeElement("pre", "escape-formula", data.formula.join("\n\n")));
+      topGrid.append(budgetCard, formulaCard); target.append(topGrid);
+
+      target.append(makeElement("h3", "section-title", "The spectrum — from extracted to ownership side"));
+      const tiers = makeElement("div", "escape-tier-grid");
+      data.tiers.forEach(tier => { const card = makeElement("article", `escape-tier ${tier.class}`); card.append(makeElement("span", "level", `TIER ${tier.level}`), makeElement("h3", "", tier.name), makeElement("p", "", tier.condition), makeElement("p", "", tier.threshold), makeElement("span", "verdict", tier.verdict)); tiers.append(card); });
+      target.append(tiers);
+
+      target.append(makeElement("h3", "section-title", "The current national anchors"));
+      const anchors = makeElement("div", "escape-anchor-grid");
+      data.anchors.forEach(anchor => { const card = makeElement("article", "escape-anchor"); card.append(makeElement("strong", "", anchor.value), makeElement("p", "", anchor.label), makeElement("p", "", anchor.detail)); anchors.append(card); });
+      target.append(anchors);
+
+      const chartPanel = makeElement("section", "escape-chart"); chartPanel.append(makeElement("h3", "", "The low-bar escape has moved—but remains far above ordinary retirement savings"), makeElement("p", "", data.history_note));
+      const chart = svgElement("svg", { viewBox: "0 0 720 280", role: "img", "aria-label": "Historical portfolio needed after average retired-worker Social Security benefit, in 2025 dollars" });
+      const values = data.history.map(point => point[1]); const years = data.history.map(point => point[0]); const min = Math.floor(Math.min(...values) / 100000) * 100000; const max = Math.ceil(Math.max(...values) / 100000) * 100000;
+      const x = year => 58 + (year - Math.min(...years)) / (Math.max(...years) - Math.min(...years)) * 636; const y = value => 224 - (value - min) / (max - min) * 174;
+      [min, (min + max) / 2, max].forEach(value => { chart.append(svgElement("line", { x1: 58, x2: 694, y1: y(value), y2: y(value), stroke: "#493654", "stroke-width": 1 })); const label = svgElement("text", { x: 8, y: y(value) + 4, fill: "#bcaec4", "font-size": 11 }); label.textContent = `$${(value / 1000000).toFixed(1)}M`; chart.append(label); });
+      chart.append(svgElement("polyline", { points: data.history.map(([year, value]) => `${x(year).toFixed(1)},${y(value).toFixed(1)}`).join(" "), fill: "none", stroke: "#f0e7f4", "stroke-width": 3, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+      data.history.forEach(([year, value]) => chart.append(svgElement("circle", { cx: x(year), cy: y(value), r: 2.4, fill: "#c77ed2" })));
+      [[58, Math.min(...years)], [650, Math.max(...years)]].forEach(([xPos, labelValue]) => { const label = svgElement("text", { x: xPos, y: 251, fill: "#bcaec4", "font-size": 11 }); label.textContent = labelValue; chart.append(label); });
+      chartPanel.append(chart, makeElement("p", "history-note", data.history_label)); target.append(chartPanel);
+
+      target.append(makeElement("h3", "section-title", "What each household still needs after the home is paid off"));
+      const tableWrap = makeElement("div", "escape-table-wrap"); const table = makeElement("table", "escape-table");
+      const header = makeElement("tr"); ["Household", "Guaranteed income", "$45k budget at 3.5%", "$54.1k proxy at 3.5%", "$54.1k proxy at 3.0%"].forEach(label => header.append(makeElement("th", "", label))); table.append(header);
+      data.households.forEach(item => { const row = makeElement("tr"); [item.type, item.guaranteed_income, item.modest_portfolio, item.national_portfolio, item.cautious_portfolio].forEach(value => row.append(makeElement("td", "", value))); table.append(row); }); tableWrap.append(table); target.append(tableWrap);
+      const sourceNote = makeElement("p", "history-note escape-sources"); sourceNote.append(document.createTextNode("Sources: ")); data.sources.forEach((source, index) => { if (index) sourceNote.append(document.createTextNode(" · ")); const link = makeElement("a", "", source.name); link.href = source.url; link.target = "_blank"; link.rel = "noopener noreferrer"; sourceNote.append(link); }); target.append(sourceNote);
+    }
+
     function switchView(view) {
-      ["map", "watch", "journal", "methodology"].forEach(name => document.getElementById(`${name}-view`).hidden = name !== view);
+      ["map", "watch", "threshold", "journal", "methodology"].forEach(name => document.getElementById(`${name}-view`).hidden = name !== view);
       document.querySelectorAll(".top-tab").forEach(tab => tab.classList.toggle("active", tab.dataset.view === view));
       closeDrawer();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -674,7 +742,7 @@
 
     async function initialize() {
       try {
-        const [dataResponse, world, transmissionResponse, historyResponse] = await Promise.all([
+        const [dataResponse, world, transmissionResponse, historyResponse, escapeResponse] = await Promise.all([
           fetch("./data.json").then(response => {
             if (!response.ok) throw new Error(`data.json returned HTTP ${response.status}`);
             return response.json();
@@ -690,6 +758,13 @@
           }).catch(error => {
             console.warn("Optional US history chart unavailable:", error);
             return null;
+          }),
+          fetch("./host_escape_threshold.json").then(response => {
+            if (!response.ok) throw new Error(`host_escape_threshold.json returned HTTP ${response.status}`);
+            return response.json();
+          }).catch(error => {
+            console.warn("Optional household escape-threshold data unavailable:", error);
+            return null;
           })
         ]);
         if (!Array.isArray(dataResponse.countries)) throw new Error("data.json does not contain a countries array");
@@ -703,6 +778,7 @@
         renderMap(world, dataResponse.countries);
         renderSummary(dataResponse.countries);
         renderUSWatch(transmissionData);
+        renderHostEscape(escapeResponse);
         status.hidden = true;
       } catch (error) {
         status.textContent = `Dashboard data could not be loaded: ${error.message}. Serve this directory over HTTP rather than opening index.html directly.`;

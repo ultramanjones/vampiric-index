@@ -1,0 +1,35 @@
+{
+  "title": "Parasite vs Host Threshold",
+  "as_of": "2026-11-14",
+  "reading": "A paid-off home stops the housing bleed. It does not end extraction unless durable non-labor income can cover ordinary life without a job or borrowing.",
+  "budgets": [
+    {"label": "Modest paid-off-home life", "annual_dollars": 45000, "detail": "Food, utilities, tax/insurance/repair reserve, transportation, healthcare, and a modest life."},
+    {"label": "National post-shelter / post-retirement-saving proxy", "annual_dollars": 54104, "detail": "2025 average consumer spending minus shelter and personal insurance/pensions."}
+  ],
+  "anchors": [
+    {"label": "Average annual U.S. consumer spending", "value": "$81,905", "detail": "2025 BLS consumer-unit average."},
+    {"label": "Shelter inside housing spending", "value": "$17,626", "detail": "The rent/mortgage-like pressure a paid-off home most directly removes."},
+    {"label": "Average retired-worker Social Security", "value": "$24,852 / yr", "detail": "$2,071 per month, December 2025."}
+  ],
+  "tiers": [
+    {"level": "0", "name": "Fully exposed", "class": "red", "condition": "Rents or carries a mortgage and must keep working or borrowing to cover basics.", "threshold": "Wages pay the bills; assets cannot replace them.", "verdict": "HOST"},
+    {"level": "1", "name": "Housed but exposed", "class": "amber", "condition": "Home is paid off, but ordinary costs still require wages or debt.", "threshold": "Housing is secure, but no durable income floor exists.", "verdict": "STILL HOST"},
+    {"level": "2", "name": "Low-bar escape", "class": "blue", "condition": "Paid-off home plus Social Security, pension, and portfolio income cover ordinary life.", "threshold": "$45k–$54.1k annual non-labor-income target.", "verdict": "ESCAPED SURVIVAL"},
+    {"level": "3", "name": "Full household escape", "class": "indigo", "condition": "Paid-off home and investments cover the national post-home budget without a job or Social Security.", "threshold": "$1.55M at 3.5%, or $1.80M at 3.0%.", "verdict": "NO LABOR DEPENDENCE"},
+    {"level": "4", "name": "Compounding-side ownership", "class": "violet", "condition": "Assets cover normal life while principal still has room to grow after spending.", "threshold": "$2.16M at a 2.5% draw, plus a paid-off home.", "verdict": "OWNERSHIP SIDE"}
+  ],
+  "households": [
+    {"type": "Single retired worker", "guaranteed_income": "$24,852 / yr", "modest_portfolio": "$575,657", "national_portfolio": "$835,771", "cautious_portfolio": "$975,067"},
+    {"type": "Retired worker + average spouse benefit", "guaranteed_income": "$36,660 / yr", "modest_portfolio": "$238,286", "national_portfolio": "$498,400", "cautious_portfolio": "$581,467"},
+    {"type": "Two retired workers", "guaranteed_income": "$49,704 / yr", "modest_portfolio": "$0", "national_portfolio": "$125,714", "cautious_portfolio": "$146,667"},
+    {"type": "No Social Security or pension", "guaranteed_income": "$0", "modest_portfolio": "$1,285,714", "national_portfolio": "$1,545,829", "cautious_portfolio": "$1,803,467"}
+  ],
+  "history": [[1956, 1289676], [1960, 1269738], [1965, 1252095], [1970, 1210211], [1980, 1088407], [1985, 1054861], [1990, 1036751], [1995, 1024434], [1996, 1021576], [1997, 1019798], [1998, 1017858], [1999, 1012888], [2000, 1004477], [2001, 1000665], [2002, 996586], [2003, 992667], [2004, 987874], [2005, 979417], [2006, 973878], [2007, 971632], [2008, 954632], [2009, 946867], [2010, 950843], [2011, 942911], [2012, 939271], [2013, 932768], [2014, 926310], [2015, 920917], [2016, 920294], [2017, 913526], [2018, 903453], [2019, 896959], [2020, 887377], [2021, 870434], [2022, 857375], [2023, 855619], [2024, 850769], [2025, 835813]],
+  "history_label": "Portfolio needed after average retired-worker Social Security benefit",
+  "history_note": "White line is 2025 dollars needed for a paid-off-home single retiree to reach the $54,104 national proxy at a 3.5% draw. The home itself is excluded.",
+  "formula": ["annual_nonlabor_income = Social Security + pension + portfolio × withdrawal rate", "escape_gap = annual_living_need − annual_nonlabor_income", "Low-bar escape requires escape_gap ≤ 0 and a paid-off primary home."],
+  "sources": [
+    {"name": "BLS Consumer Expenditures, 2025", "url": "https://www.bls.gov/news.release/cesan.nr0.htm"},
+    {"name": "SSA Fast Facts & Figures, 2026", "url": "https://www.ssa.gov/policy/docs/chartbooks/fast_facts/2026/fast_facts26.html#page11"}
+  ]
+}
