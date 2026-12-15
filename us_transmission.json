@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T10:57:32Z",
+  "generated_at": "2026-12-15T16:59:30Z",
   "qsr_evidence_watch": {
     "label": "QSR physical-demand evidence watch",
     "status": "partial_public_coverage",
@@ -109,7 +109,7 @@
       "number": 3,
       "name": "Corporate & regional credit stress",
       "score": 25.0,
-      "diagnosis": "US high-yield OAS is 13.80 percentage points; the 30-day change is +0.50 points when available.",
+      "diagnosis": "US high-yield OAS is 13.74 percentage points; the 30-day change is +0.58 points when available.",
       "indicator_keys": [
         "high_yield_oas"
       ]
@@ -197,12 +197,12 @@
       "unit": "Percentage points",
       "description": "ICE BofA US High Yield Index option-adjusted spread.",
       "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
-      "value": 3.8,
-      "observation_date": "2026-12-11",
-      "prior_value": 3.3,
-      "prior_observation_date": "2026-11-11",
-      "change": 0.5,
-      "percent_change": 15.15
+      "value": 3.85,
+      "observation_date": "2026-12-14",
+      "prior_value": 3.23,
+      "prior_observation_date": "2026-11-13",
+      "change": 0.62,
+      "percent_change": 19.2
     },
     "ccc_oas": {
       "series_id": "BAMLH0A3HYC",
@@ -210,12 +210,12 @@
       "unit": "Percentage points",
       "description": "ICE BofA US High Yield CCC or Below Index option-adjusted spread.",
       "source_url": "https://fred.stlouisfed.org/series/BAMLH0A3HYC",
-      "value": 13.8,
-      "observation_date": "2026-12-11",
-      "prior_value": 13.3,
-      "prior_observation_date": "2026-11-11",
-      "change": 0.5,
-      "percent_change": 3.76
+      "value": 13.74,
+      "observation_date": "2026-12-14",
+      "prior_value": 13.16,
+      "prior_observation_date": "2026-11-13",
+      "change": 0.58,
+      "percent_change": 4.41
     },
     "fed_assets": {
       "series_id": "WALCL",
@@ -274,10 +274,10 @@
         ]
       },
       {
-        "title": "Dollar Tree (NASDAQ:DLTR) Prunes Weak Stores While Opening A Wave Of New Ones - Kalkine Media",
-        "source": "Kalkine Media",
-        "publication_date": "Fri, 11 Dec 2026 20:31:00 GMT",
-        "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNWkxHZ3hjTHJwa01LYW9NTV9vSUh4c2lwZG9QX2hDZUlReWQ3bi00X2FiRGhNTG53MnFFdDZKd2xxMUJwZEtJTkxIQjMzdTV6ZlRLUHNMRXUteTI2QUg4aVNQVk5EU3htSHEyZ0VsWkZET0wtRmQ1dy0yNzZYS3dRMGlYVU5odWtIQ1dEd3BlLTNVTGNia0xzV0t2ZUdqMFhaLVZrZE05V3U3SUwwMHZvbkVNZF9vUFU?oc=5",
+        "title": "Dollar Tree (DLTR): Why the Post-Family-Dollar Reset Matters More Than the Consumer-Stress Narrative - AlphaStreet",
+        "source": "AlphaStreet",
+        "publication_date": "Thu, 18 Jun 2026 07:00:00 GMT",
+        "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPV3A1ZGhCczdwUmdraGV3cVBlejFmaFU2Q3ljSks5SDg5Z2lZU0IwSXJaQm5SZ3hTaVZKTU10Ump1X1hXSTc2OEpnaUVwb3VIRnFuRzQ3a0lVckpRSjdZT3RCYkt0Zk9QeW9JSHhLQWZ3R0xkdmtsN1hLN0szdXRMMTQtQnduRm9KbjhsMnZnakwwY0RJWWk1bVlfWmR1NG1ITlFURFoxenBsLXY2YTFPRHBMMU5hbmxKN0FGYmFDYWhZRFdiLUHSAcsBQVVfeXFMUGZLd1RCbmQ1XzF2Wm9BNlJuZDIzTjhjWWZJUU9kd3hSNWM1QWVmdUVpSDJFZkRpQWo1NjlxMXZHN3o4bW5aaC0xY1k0U0tDc2Y4M3pWdWtDbW5YUG4yVnFjQTFqRUhvQjVJMTgwVVM2ejc1b0g0VFBjS1FXR2E4cXYyUGliZ2xXel9EYk80RmZNbUFwQmo2ZnZCaFZSdXJld0s0YmVIUFNGTzhOOU50aGRIQzFnZVI2UXRWVlJPcndoeHh3cjZEUWN4bHM?oc=5",
         "matched_signals": []
       },
       {
@@ -285,13 +285,6 @@
         "source": "TIKR.com",
         "publication_date": "Tue, 08 Sep 2026 07:00:00 GMT",
         "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQM3Y1WFpwWWZwZXJMWDV0THVuUUd6UDJqOC1jOGZENHdNWkFOZThBV3FWM1c5MzZCQnFTYWMzNmUxNHY0bXBkbnMzOUJFdTRGdzJtQzZpVm1EbGYzZlhsYlZXQ3BLa2lyOFdjaXNyMUtUMl9LOHFLZEY1bWIxYk5lSHN2c2QwcHZya2pJRlFUb2lZQQ?oc=5",
-        "matched_signals": []
-      },
-      {
-        "title": "Dollar Tree (DLTR): Why the Post-Family-Dollar Reset Matters More Than the Consumer-Stress Narrative - AlphaStreet",
-        "source": "AlphaStreet",
-        "publication_date": "Thu, 18 Jun 2026 07:00:00 GMT",
-        "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPV3A1ZGhCczdwUmdraGV3cVBlejFmaFU2Q3ljSks5SDg5Z2lZU0IwSXJaQm5SZ3hTaVZKTU10Ump1X1hXSTc2OEpnaUVwb3VIRnFuRzQ3a0lVckpRSjdZT3RCYkt0Zk9QeW9JSHhLQWZ3R0xkdmtsN1hLN0szdXRMMTQtQnduRm9KbjhsMnZnakwwY0RJWWk1bVlfWmR1NG1ITlFURFoxenBsLXY2YTFPRHBMMU5hbmxKN0FGYmFDYWhZRFdiLUHSAcsBQVVfeXFMUGZLd1RCbmQ1XzF2Wm9BNlJuZDIzTjhjWWZJUU9kd3hSNWM1QWVmdUVpSDJFZkRpQWo1NjlxMXZHN3o4bW5aaC0xY1k0U0tDc2Y4M3pWdWtDbW5YUG4yVnFjQTFqRUhvQjVJMTgwVVM2ejc1b0g0VFBjS1FXR2E4cXYyUGliZ2xXel9EYk80RmZNbUFwQmo2ZnZCaFZSdXJld0s0YmVIUFNGTzhOOU50aGRIQzFnZVI2UXRWVlJPcndoeHh3cjZEUWN4bHM?oc=5",
         "matched_signals": []
       },
       {
@@ -306,6 +299,13 @@
         "source": "Reuters",
         "publication_date": "Thu, 12 Mar 2026 07:00:00 GMT",
         "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOemMxNk9LcnZ5bDJEalZvTWNnWndpQS1Ob0ExcFVUVjVGblBwTjFZY1lHc3dkdldDV1hkeE9SNkN5dUF4VktOQ0RpZmFDN3FHTklwUHY1VG5CUzgwd3ZyVlZpcHVZX2VHZEZZQ1k4OTY2M0RyRmNXWEZ6Tkp3THQ4ODFTUGItV1FsQ1I3Nmw2emRFRVE0c0lFbW5ncUxVZjdCYzFmTDRFNFdURS11cVNRVklRT0k?oc=5",
+        "matched_signals": []
+      },
+      {
+        "title": "Dollar Tree (NASDAQ:DLTR) Prunes Weak Stores While Opening A Wave Of New Ones - Kalkine Media",
+        "source": "Kalkine Media",
+        "publication_date": "Fri, 11 Dec 2026 20:31:00 GMT",
+        "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNWkxHZ3hjTHJwa01LYW9NTV9vSUh4c2lwZG9QX2hDZUlReWQ3bi00X2FiRGhNTG53MnFFdDZKd2xxMUJwZEtJTkxIQjMzdTV6ZlRLUHNMRXUteTI2QUg4aVNQVk5EU3htSHEyZ0VsWkZET0wtRmQ1dy0yNzZYS3dRMGlYVU5odWtIQ1dEd3BlLTNVTGNia0xzV0t2ZUdqMFhaLVZrZE05V3U3SUwwMHZvbkVNZF9vUFU?oc=5",
         "matched_signals": []
       }
     ]
@@ -953,6 +953,16 @@
     },
     {
       "generated_at": "2026-12-15T10:57:32Z",
+      "total_transmission_index": 75.0,
+      "phase_scores": {
+        "1": 25.0,
+        "2": 20.0,
+        "3": 25.0,
+        "4": 5.0
+      }
+    },
+    {
+      "generated_at": "2026-12-15T16:59:30Z",
       "total_transmission_index": 75.0,
       "phase_scores": {
         "1": 25.0,
