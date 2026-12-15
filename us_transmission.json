@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T04:53:00Z",
+  "generated_at": "2026-12-15T04:55:24Z",
   "qsr_evidence_watch": {
     "label": "QSR physical-demand evidence watch",
     "status": "partial_public_coverage",
@@ -933,6 +933,16 @@
     },
     {
       "generated_at": "2026-12-15T04:53:00Z",
+      "total_transmission_index": 75.0,
+      "phase_scores": {
+        "1": 25.0,
+        "2": 20.0,
+        "3": 25.0,
+        "4": 5.0
+      }
+    },
+    {
+      "generated_at": "2026-12-15T04:55:24Z",
       "total_transmission_index": 75.0,
       "phase_scores": {
         "1": 25.0,
