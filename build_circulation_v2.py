@@ -11,6 +11,7 @@ import tempfile
 import time
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
 
@@ -306,7 +307,14 @@ def main():
     if not countries or any(country["country_code"] not in iso3_by_iso2 for country in countries):
         raise ValueError("Every tracked country must exist in metadata.coverage_roster.countries")
     iso3_codes = [iso3_by_iso2[country["country_code"]] for country in countries]
-    readings = {key: latest_readings(iso3_codes, key) for key in ORDER}
+    # Independent indicator requests run concurrently; each request is already
+    # bounded to a 40-country batch in latest_indicator().
+    with ThreadPoolExecutor(max_workers=len(ORDER)) as executor:
+        requests = {
+            module: executor.submit(latest_readings, iso3_codes, module)
+            for module in ORDER
+        }
+        readings = {module: request.result() for module, request in requests.items()}
     apply_world_bank_fallbacks(iso3_codes, readings)
     apply_supplemental_readings(readings)
     retrieved_at = date.today().isoformat()

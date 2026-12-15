@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T04:42:28Z",
+  "generated_at": "2026-12-15T04:50:51Z",
   "qsr_evidence_watch": {
     "label": "QSR physical-demand evidence watch",
     "status": "partial_public_coverage",
@@ -256,6 +256,15 @@
         "matched_signals": []
       },
       {
+        "title": "Study: Discount chains' share of retail sales, store footprints to keep growing - Chain Store Age",
+        "source": "Chain Store Age",
+        "publication_date": "Mon, 16 Nov 2026 08:00:00 GMT",
+        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQY3JhelJ5SnFQUWJJVmFIVi1lT3dHZVJPVmx1QUo5d0pyNW1rWG9DRTl6bExXN2E4TVVsc2lScnBSbkpnM1Q1aV9nSTJNZDVZRWlZYk85UGVnalJOUUdyOUtUSWtOYTZJbmJ2ckpVUVo4VzljLU1CM3ZsdmVrTENOWnhZOTJ0Rkc0SHp1UjlDTjFHbVhQbTVQSEtiYUw?oc=5",
+        "matched_signals": [
+          "discount"
+        ]
+      },
+      {
         "title": "Dollar Tree Leads Value Retail Traffic Growth in July - Yahoo Finance",
         "source": "Yahoo Finance",
         "publication_date": "Fri, 28 Aug 2026 07:00:00 GMT",
@@ -265,13 +274,11 @@
         ]
       },
       {
-        "title": "Study: Discount chains' share of retail sales, store footprints to keep growing - Chain Store Age",
-        "source": "Chain Store Age",
-        "publication_date": "Mon, 16 Nov 2026 08:00:00 GMT",
-        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQY3JhelJ5SnFQUWJJVmFIVi1lT3dHZVJPVmx1QUo5d0pyNW1rWG9DRTl6bExXN2E4TVVsc2lScnBSbkpnM1Q1aV9nSTJNZDVZRWlZYk85UGVnalJOUUdyOUtUSWtOYTZJbmJ2ckpVUVo4VzljLU1CM3ZsdmVrTENOWnhZOTJ0Rkc0SHp1UjlDTjFHbVhQbTVQSEtiYUw?oc=5",
-        "matched_signals": [
-          "discount"
-        ]
+        "title": "Dollar Tree (DLTR): Why the Post-Family-Dollar Reset Matters More Than the Consumer-Stress Narrative - AlphaStreet",
+        "source": "AlphaStreet",
+        "publication_date": "Thu, 18 Jun 2026 07:00:00 GMT",
+        "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPV3A1ZGhCczdwUmdraGV3cVBlejFmaFU2Q3ljSks5SDg5Z2lZU0IwSXJaQm5SZ3hTaVZKTU10Ump1X1hXSTc2OEpnaUVwb3VIRnFuRzQ3a0lVckpRSjdZT3RCYkt0Zk9QeW9JSHhLQWZ3R0xkdmtsN1hLN0szdXRMMTQtQnduRm9KbjhsMnZnakwwY0RJWWk1bVlfWmR1NG1ITlFURFoxenBsLXY2YTFPRHBMMU5hbmxKN0FGYmFDYWhZRFdiLUHSAcsBQVVfeXFMUGZLd1RCbmQ1XzF2Wm9BNlJuZDIzTjhjWWZJUU9kd3hSNWM1QWVmdUVpSDJFZkRpQWo1NjlxMXZHN3o4bW5aaC0xY1k0U0tDc2Y4M3pWdWtDbW5YUG4yVnFjQTFqRUhvQjVJMTgwVVM2ejc1b0g0VFBjS1FXR2E4cXYyUGliZ2xXel9EYk80RmZNbUFwQmo2ZnZCaFZSdXJld0s0YmVIUFNGTzhOOU50aGRIQzFnZVI2UXRWVlJPcndoeHh3cjZEUWN4bHM?oc=5",
+        "matched_signals": []
       },
       {
         "title": "Dollar Tree (NASDAQ:DLTR) Prunes Weak Stores While Opening A Wave Of New Ones - Kalkine Media",
@@ -285,13 +292,6 @@
         "source": "TradingView",
         "publication_date": "Tue, 08 Dec 2026 17:56:00 GMT",
         "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPUlppWUhIQXZ0OVpLQjlDdlN1VHhBX0twZFptWWFFeVhLV0tXU0g2eDlwVEhSU1FJU2s1X1BuaE9acFNWVlJ6S2plMmNjMmdwcEEzdUdkejh1VVpwQmVXV3o3RDBxcEUwcE1SSnlmSHgxMmQzUFNaajdra1VIbzRNWGtNZTRObS1VcHFjdnY5MzBqMWJER2pTcy1QU0pocWZKRVRjV2NBLWtOUFYzTGdNekVSNkk?oc=5",
-        "matched_signals": []
-      },
-      {
-        "title": "Dollar Tree (DLTR): Why the Post-Family-Dollar Reset Matters More Than the Consumer-Stress Narrative - AlphaStreet",
-        "source": "AlphaStreet",
-        "publication_date": "Thu, 18 Jun 2026 07:00:00 GMT",
-        "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPV3A1ZGhCczdwUmdraGV3cVBlejFmaFU2Q3ljSks5SDg5Z2lZU0IwSXJaQm5SZ3hTaVZKTU10Ump1X1hXSTc2OEpnaUVwb3VIRnFuRzQ3a0lVckpRSjdZT3RCYkt0Zk9QeW9JSHhLQWZ3R0xkdmtsN1hLN0szdXRMMTQtQnduRm9KbjhsMnZnakwwY0RJWWk1bVlfWmR1NG1ITlFURFoxenBsLXY2YTFPRHBMMU5hbmxKN0FGYmFDYWhZRFdiLUHSAcsBQVVfeXFMUGZLd1RCbmQ1XzF2Wm9BNlJuZDIzTjhjWWZJUU9kd3hSNWM1QWVmdUVpSDJFZkRpQWo1NjlxMXZHN3o4bW5aaC0xY1k0U0tDc2Y4M3pWdWtDbW5YUG4yVnFjQTFqRUhvQjVJMTgwVVM2ejc1b0g0VFBjS1FXR2E4cXYyUGliZ2xXel9EYk80RmZNbUFwQmo2ZnZCaFZSdXJld0s0YmVIUFNGTzhOOU50aGRIQzFnZVI2UXRWVlJPcndoeHh3cjZEUWN4bHM?oc=5",
         "matched_signals": []
       },
       {
@@ -893,6 +893,36 @@
     },
     {
       "generated_at": "2026-12-15T04:42:28Z",
+      "total_transmission_index": 75.0,
+      "phase_scores": {
+        "1": 25.0,
+        "2": 20.0,
+        "3": 25.0,
+        "4": 5.0
+      }
+    },
+    {
+      "generated_at": "2026-12-15T04:45:41Z",
+      "total_transmission_index": 75.0,
+      "phase_scores": {
+        "1": 25.0,
+        "2": 20.0,
+        "3": 25.0,
+        "4": 5.0
+      }
+    },
+    {
+      "generated_at": "2026-12-15T04:48:28Z",
+      "total_transmission_index": 75.0,
+      "phase_scores": {
+        "1": 25.0,
+        "2": 20.0,
+        "3": 25.0,
+        "4": 5.0
+      }
+    },
+    {
+      "generated_at": "2026-12-15T04:50:51Z",
       "total_transmission_index": 75.0,
       "phase_scores": {
         "1": 25.0,

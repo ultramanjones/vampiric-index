@@ -1004,18 +1004,8 @@ def fetch_dispatches(country_code):
         rss_url(search),
         headers={"User-Agent": "VampiricIndexDispatchFetcher/1.0"},
     )
-    root = None
-    for attempt in range(3):
-        try:
-            with urllib.request.urlopen(request, timeout=20) as response:
-                root = ET.fromstring(response.read())
-            break
-        except urllib.error.HTTPError as error:
-            if error.code != 429 or attempt == 2:
-                raise
-            time.sleep(5 * (attempt + 1))
-    if root is None:
-        raise RuntimeError("Google News request ended without an RSS response")
+    with urllib.request.urlopen(request, timeout=20) as response:
+        root = ET.fromstring(response.read())
 
     dispatches = []
     seen_headlines = set()
@@ -1109,6 +1099,12 @@ def main():
             continue
         try:
             dispatches = fetch_dispatches(code)
+        except urllib.error.HTTPError as error:
+            if error.code == 429:
+                skipped.append(code)
+                continue
+            errors.append(f"{code}: unable to fetch RSS feed: {error}")
+            continue
         except (OSError, ET.ParseError) as error:
             errors.append(f"{code}: unable to fetch RSS feed: {error}")
             continue
@@ -1117,7 +1113,7 @@ def main():
             continue
         fetched[code] = dispatches
         if index < len(countries) - 1:
-            time.sleep(1)
+            time.sleep(0.5)
 
     if errors:
         print("Dispatch update failed; data.json was not changed:", file=sys.stderr)
