@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T04:50:51Z",
+  "generated_at": "2026-12-15T04:53:00Z",
   "qsr_evidence_watch": {
     "label": "QSR physical-demand evidence watch",
     "status": "partial_public_coverage",
@@ -281,17 +281,17 @@
         "matched_signals": []
       },
       {
-        "title": "Dollar Tree (NASDAQ:DLTR) Prunes Weak Stores While Opening A Wave Of New Ones - Kalkine Media",
-        "source": "Kalkine Media",
-        "publication_date": "Fri, 11 Dec 2026 20:31:00 GMT",
-        "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNWkxHZ3hjTHJwa01LYW9NTV9vSUh4c2lwZG9QX2hDZUlReWQ3bi00X2FiRGhNTG53MnFFdDZKd2xxMUJwZEtJTkxIQjMzdTV6ZlRLUHNMRXUteTI2QUg4aVNQVk5EU3htSHEyZ0VsWkZET0wtRmQ1dy0yNzZYS3dRMGlYVU5odWtIQ1dEd3BlLTNVTGNia0xzV0t2ZUdqMFhaLVZrZE05V3U3SUwwMHZvbkVNZF9vUFU?oc=5",
-        "matched_signals": []
-      },
-      {
         "title": "Dollar Tree vs. Ross Stores: Which Retail Stock Has the Edge? - TradingView",
         "source": "TradingView",
         "publication_date": "Tue, 08 Dec 2026 17:56:00 GMT",
         "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPUlppWUhIQXZ0OVpLQjlDdlN1VHhBX0twZFptWWFFeVhLV0tXU0g2eDlwVEhSU1FJU2s1X1BuaE9acFNWVlJ6S2plMmNjMmdwcEEzdUdkejh1VVpwQmVXV3o3RDBxcEUwcE1SSnlmSHgxMmQzUFNaajdra1VIbzRNWGtNZTRObS1VcHFjdnY5MzBqMWJER2pTcy1QU0pocWZKRVRjV2NBLWtOUFYzTGdNekVSNkk?oc=5",
+        "matched_signals": []
+      },
+      {
+        "title": "Dollar Tree (NASDAQ:DLTR) Prunes Weak Stores While Opening A Wave Of New Ones - Kalkine Media",
+        "source": "Kalkine Media",
+        "publication_date": "Fri, 11 Dec 2026 20:31:00 GMT",
+        "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNWkxHZ3hjTHJwa01LYW9NTV9vSUh4c2lwZG9QX2hDZUlReWQ3bi00X2FiRGhNTG53MnFFdDZKd2xxMUJwZEtJTkxIQjMzdTV6ZlRLUHNMRXUteTI2QUg4aVNQVk5EU3htSHEyZ0VsWkZET0wtRmQ1dy0yNzZYS3dRMGlYVU5odWtIQ1dEd3BlLTNVTGNia0xzV0t2ZUdqMFhaLVZrZE05V3U3SUwwMHZvbkVNZF9vUFU?oc=5",
         "matched_signals": []
       },
       {
@@ -923,6 +923,16 @@
     },
     {
       "generated_at": "2026-12-15T04:50:51Z",
+      "total_transmission_index": 75.0,
+      "phase_scores": {
+        "1": 25.0,
+        "2": 20.0,
+        "3": 25.0,
+        "4": 5.0
+      }
+    },
+    {
+      "generated_at": "2026-12-15T04:53:00Z",
       "total_transmission_index": 75.0,
       "phase_scores": {
         "1": 25.0,
