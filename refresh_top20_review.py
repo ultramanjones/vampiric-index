@@ -8,6 +8,7 @@ country-comparable edition. Legacy pilot scores are never recalibrated here.
 import json
 import re
 import sys
+import tempfile
 import urllib.request
 from datetime import date
 from pathlib import Path
@@ -54,6 +55,15 @@ def freedom_house_score(url):
     if not match:
         raise ValueError(f"Unable to parse the Freedom House 2026 total from {url}")
     return int(match.group(1))
+
+
+def write_json_atomic(path, payload):
+    """Replace review data only after the entire source-backed review succeeds."""
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False) as temp_file:
+        json.dump(payload, temp_file, indent=2, ensure_ascii=False)
+        temp_file.write("\n")
+        temp_path = Path(temp_file.name)
+    temp_path.replace(path)
 
 
 def main():
@@ -142,7 +152,7 @@ def main():
 
     roster["source_url"] = GDP_URL
     roster["retrieved_at"] = date.today().isoformat()
-    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    write_json_atomic(path, payload)
     print("Top-20 review completed; score changes: " + (", ".join(changed_scores) or "none"))
     return 0
 

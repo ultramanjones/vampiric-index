@@ -26,6 +26,15 @@ class CoverageRosterTests(unittest.TestCase):
         self.assertEqual(roster["source"], "World Bank World Development Indicators, NY.GDP.MKTP.CD — GDP (current US$)")
         self.assertEqual([candidate["country_code"] for candidate in roster["blocked_candidates"]], ["UA", "SD", "LB", "XK", "MC", "LI", "AD", "SC", "AG", "GD", "KN", "DM", "FM", "KI", "PW", "MH", "NR", "TV"])
 
+    def test_top20_dispatch_refresh_selects_only_ranked_countries(self):
+        selected = fetch_dispatches.select_countries(self.payload, top20_only=True)
+        self.assertEqual(len(selected), 20)
+        self.assertEqual([country["country_code"] for country in selected], [
+            item["country_code"]
+            for item in self.payload["metadata"]["coverage_roster"]["countries"]
+            if item["rank"] <= 20
+        ])
+
     def test_every_roster_country_has_fetch_dashboard_and_review_support(self):
         dashboard = (ROOT / "index.html").read_text(encoding="utf-8")
         for country in self.countries:

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-22T14:10:23Z",
+  "generated_at": "2026-12-15T04:39:07Z",
   "qsr_evidence_watch": {
     "label": "QSR physical-demand evidence watch",
     "status": "partial_public_coverage",
@@ -63,18 +63,18 @@
       "score": 20.0,
       "max_score": 20,
       "direction": "Higher is worse. Stress rises nonlinearly once card APR exceeds 18% and revolving credit exceeds $750B.",
-      "annualized_interest_equivalent_billions": 286.6,
-      "diagnosis": "Card APR is 21.19% against $1,352B in revolving credit. At that posted APR, annualized interest extraction reaches about $287B. Above 18%, APR pressure rises nonlinearly."
+      "annualized_interest_equivalent_billions": 288.5,
+      "diagnosis": "Card APR is 21.19% against $1,361B in revolving credit. At that posted APR, annualized interest extraction reaches about $288B. Above 18%, APR pressure rises nonlinearly."
     },
     "breathing_room": {
       "label": "Household buffer stress",
-      "score": 15.5,
+      "score": 16.0,
       "max_score": 20,
       "direction": "Higher is worse. Stress rises as savings thin against food-away price pressure and households lean on expensive revolving credit.",
-      "diagnosis": "Personal saving is 4.10% of disposable income while food-away-from-home prices rose 3.46% over a year, leaving a 0.64-point nominal gap. Card APR is 21.19% and revolving credit is $1,352B; card delinquency is 2.85%. Household-buffer stress weights savings (30%), price squeeze (25%), APR (20%), revolving-credit load (15%), and missed payments (10%)."
+      "diagnosis": "Personal saving is 4.10% of disposable income while food-away-from-home prices rose 3.86% over a year, leaving a 0.24-point nominal gap. Card APR is 21.19% and revolving credit is $1,361B; card delinquency is 2.83%. Household-buffer stress weights savings (30%), price squeeze (25%), APR (20%), revolving-credit load (15%), and missed payments (10%)."
     }
   },
-  "total_transmission_index": 76.4,
+  "total_transmission_index": 75.0,
   "active_contagion_phase": {
     "number": 3,
     "name": "Corporate & regional credit stress",
@@ -86,7 +86,7 @@
       "number": 1,
       "name": "Predatory extraction redline",
       "score": 25.0,
-      "diagnosis": "Card APR is 21.19% against $1,352B in revolving credit. At that posted APR, annualized interest extraction reaches about $287B. Above 18%, APR pressure rises nonlinearly.",
+      "diagnosis": "Card APR is 21.19% against $1,361B in revolving credit. At that posted APR, annualized interest extraction reaches about $288B. Above 18%, APR pressure rises nonlinearly.",
       "indicator_keys": [
         "credit_card_apr",
         "revolving_credit"
@@ -95,8 +95,8 @@
     {
       "number": 2,
       "name": "Household buffer & payment failure",
-      "score": 19.4,
-      "diagnosis": "Personal saving is 4.10% of disposable income while food-away-from-home prices rose 3.46% over a year, leaving a 0.64-point nominal gap. Card APR is 21.19% and revolving credit is $1,352B; card delinquency is 2.85%. Household-buffer stress weights savings (30%), price squeeze (25%), APR (20%), revolving-credit load (15%), and missed payments (10%).",
+      "score": 20.0,
+      "diagnosis": "Personal saving is 4.10% of disposable income while food-away-from-home prices rose 3.86% over a year, leaving a 0.24-point nominal gap. Card APR is 21.19% and revolving credit is $1,361B; card delinquency is 2.83%. Household-buffer stress weights savings (30%), price squeeze (25%), APR (20%), revolving-credit load (15%), and missed payments (10%).",
       "indicator_keys": [
         "personal_saving_rate",
         "food_away_from_home_cpi",
@@ -109,7 +109,7 @@
       "number": 3,
       "name": "Corporate & regional credit stress",
       "score": 25.0,
-      "diagnosis": "US high-yield OAS is 13.07 percentage points; the 30-day change is +2.30 points when available.",
+      "diagnosis": "US high-yield OAS is 13.80 percentage points; the 30-day change is +0.50 points when available.",
       "indicator_keys": [
         "high_yield_oas"
       ]
@@ -117,8 +117,8 @@
     {
       "number": 4,
       "name": "Institutional asset repricing",
-      "score": 7.0,
-      "diagnosis": "The overnight reverse-repo balance is 5.0% of its year-earlier level; Federal Reserve total assets changed +0.00% over the prior 90 days when comparable observations are available.",
+      "score": 5.0,
+      "diagnosis": "The overnight reverse-repo balance is 39.3% of its year-earlier level; Federal Reserve total assets changed +0.00% over the prior 90 days when comparable observations are available.",
       "indicator_keys": [
         "fed_assets",
         "reverse_repo"
@@ -132,12 +132,12 @@
       "unit": "Percent of loans",
       "description": "Delinquency rate on credit cards at all commercial banks.",
       "source_url": "https://fred.stlouisfed.org/series/DRCCLACBS",
-      "value": 2.85,
-      "observation_date": "2026-04-01",
-      "prior_value": 3.04,
-      "prior_observation_date": "2025-04-01",
-      "change": -0.19,
-      "percent_change": -6.25
+      "value": 2.83,
+      "observation_date": "2026-07-01",
+      "prior_value": 2.98,
+      "prior_observation_date": "2025-07-01",
+      "change": -0.15,
+      "percent_change": -5.03
     },
     "revolving_credit": {
       "series_id": "REVOLSL",
@@ -145,12 +145,12 @@
       "unit": "Millions of dollars",
       "description": "Revolving consumer credit owned and securitized, seasonally adjusted; primarily credit-card balances.",
       "source_url": "https://fred.stlouisfed.org/series/REVOLSL",
-      "value": 1352414.0,
-      "observation_date": "2026-08-01",
-      "prior_value": 1308311.66,
-      "prior_observation_date": "2025-08-01",
-      "change": 44102.34,
-      "percent_change": 3.37
+      "value": 1361299.66,
+      "observation_date": "2026-10-01",
+      "prior_value": 1317094.33,
+      "prior_observation_date": "2025-10-01",
+      "change": 44205.33,
+      "percent_change": 3.36
     },
     "credit_card_apr": {
       "series_id": "TERMCBCCALLNS",
@@ -172,11 +172,11 @@
       "description": "Personal saving as a percentage of disposable personal income.",
       "source_url": "https://fred.stlouisfed.org/series/PSAVERT",
       "value": 4.1,
-      "observation_date": "2026-08-01",
-      "prior_value": 5.2,
-      "prior_observation_date": "2025-08-01",
-      "change": -1.1,
-      "percent_change": -21.15
+      "observation_date": "2026-10-01",
+      "prior_value": 4.9,
+      "prior_observation_date": "2025-10-01",
+      "change": -0.8,
+      "percent_change": -16.33
     },
     "food_away_from_home_cpi": {
       "series_id": "CUUR0000SEFV",
@@ -184,12 +184,12 @@
       "unit": "Index (1982-84=100)",
       "description": "Consumer Price Index for food purchased away from home; used only to deflate a documented restaurant same-store sales series, never as traffic itself.",
       "source_url": "https://fred.stlouisfed.org/series/CUUR0000SEFV",
-      "value": 398.783,
-      "observation_date": "2026-09-01",
-      "prior_value": 385.451,
-      "prior_observation_date": "2025-09-01",
-      "change": 13.332,
-      "percent_change": 3.46
+      "value": 402.163,
+      "observation_date": "2026-11-01",
+      "prior_value": 387.202,
+      "prior_observation_date": "2025-11-01",
+      "change": 14.961,
+      "percent_change": 3.86
     },
     "high_yield_oas": {
       "series_id": "BAMLH0A0HYM2",
@@ -197,12 +197,12 @@
       "unit": "Percentage points",
       "description": "ICE BofA US High Yield Index option-adjusted spread.",
       "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
-      "value": 3.27,
-      "observation_date": "2026-10-21",
-      "prior_value": 2.66,
-      "prior_observation_date": "2026-09-21",
-      "change": 0.61,
-      "percent_change": 22.93
+      "value": 3.8,
+      "observation_date": "2026-12-11",
+      "prior_value": 3.3,
+      "prior_observation_date": "2026-11-11",
+      "change": 0.5,
+      "percent_change": 15.15
     },
     "ccc_oas": {
       "series_id": "BAMLH0A3HYC",
@@ -210,12 +210,12 @@
       "unit": "Percentage points",
       "description": "ICE BofA US High Yield CCC or Below Index option-adjusted spread.",
       "source_url": "https://fred.stlouisfed.org/series/BAMLH0A3HYC",
-      "value": 13.07,
-      "observation_date": "2026-10-21",
-      "prior_value": 10.77,
-      "prior_observation_date": "2026-09-21",
-      "change": 2.3,
-      "percent_change": 21.36
+      "value": 13.8,
+      "observation_date": "2026-12-11",
+      "prior_value": 13.3,
+      "prior_observation_date": "2026-11-11",
+      "change": 0.5,
+      "percent_change": 3.76
     },
     "fed_assets": {
       "series_id": "WALCL",
@@ -223,12 +223,12 @@
       "unit": "Millions of dollars",
       "description": "Total assets held by the Federal Reserve.",
       "source_url": "https://fred.stlouisfed.org/series/WALCL",
-      "value": 6755639.0,
-      "observation_date": "2026-10-14",
-      "prior_value": 6743028.0,
-      "prior_observation_date": "2026-07-15",
-      "change": 12611.0,
-      "percent_change": 0.19
+      "value": 6743107.0,
+      "observation_date": "2026-12-09",
+      "prior_value": 6740619.0,
+      "prior_observation_date": "2026-09-09",
+      "change": 2488.0,
+      "percent_change": 0.04
     },
     "reverse_repo": {
       "series_id": "RRPONTSYD",
@@ -236,12 +236,12 @@
       "unit": "Billions of dollars",
       "description": "Fed overnight reverse-repurchase agreements, a liquidity-buffer proxy.",
       "source_url": "https://fred.stlouisfed.org/series/RRPONTSYD",
-      "value": 0.237,
-      "observation_date": "2026-10-21",
-      "prior_value": 4.699,
-      "prior_observation_date": "2025-10-21",
-      "change": -4.462,
-      "percent_change": -94.96
+      "value": 0.329,
+      "observation_date": "2026-12-14",
+      "prior_value": 0.838,
+      "prior_observation_date": "2025-12-12",
+      "change": -0.509,
+      "percent_change": -60.74
     }
   },
   "consumer_canaries": {
@@ -249,18 +249,20 @@
     "method": "Google News RSS title matching against published distress-language terms.",
     "items": [
       {
-        "title": "Forbes editor urges Fed to cut printing, shrink balance sheet and appreciate dollar to combat import-driven inflation - 24/7 Wall St.",
-        "source": "24/7 Wall St.",
-        "publication_date": "Thu, 22 Oct 2026 12:50:00 GMT",
-        "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNQ281aU1NcFU5bDAtRkhHSXVpaE12b3lrYkw2c3UyeW1MRlM5eUFGNkJRNHJvWWxZQlBsMWhPVUlPOF9YRGJHc3RlRV9pamJtd2dLc20zaHZIR3dqcmZuRW1ydDFLRFdhc2RmQTJkM2tmM0JOZmt4QUR6ZXRNbGxfNm9leEFYWm5pZnd3cnpnRm40ZTFJY19Gc09UUklocU02MzAwbktjV05FSm9WQVZxbjluaDc5aHlDN3dHWV9sTWg4UlQtYVNrNmNxeXhKV0FpS3BudWw0N1pYNVJudUNMbmpiOEE5a2VoNWIzZVg0RnB0dw?oc=5",
+        "title": "Can Dollar Tree's Consumables Strength Offset Discretionary Weakness? - TradingView",
+        "source": "TradingView",
+        "publication_date": "Wed, 09 Dec 2026 15:11:00 GMT",
+        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQem5tRC0xN1RnWE9GaURaaXJuX3pmaHRGbzZGajlyRml4RWJXMFl6a1dIVU8tQjJsak1hWDEtTUQ5RnYzQzJFRUdrRXdldW9pb0pUcUY4RHk2VzBmS3FlejZCdXFuekpxZlpTV2xvZEpycTJscXBfclNPS05pd0FvUV9iR1hnV3JaSVVlRHc3alRxUVdycktWcC1CMFU2ZE02ZUJDZG93RWVHalhJb2hGQ20wQUJJSG9EUVVOcUYxZHRYZw?oc=5",
         "matched_signals": []
       },
       {
-        "title": "Ross Stores Expands Footprint With 51 New Store Openings - TradingView",
-        "source": "TradingView",
-        "publication_date": "Tue, 13 Oct 2026 15:46:00 GMT",
-        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPX2dPTG5kWmpoNTYtVDl1QWRfczZjWjdpaUlCQklyQnBQVEsyTkhtOWd2Q1U5TldTUVNUSlp4ZDgxRE5tMTNFWVRpLUdCYTFyMFd4VVEtTE9neFA1OHVuT1JEMUxsY1hmUDlzNFJ3ZDRNcUhFNERfRHRRWE5xS3lOc3ZtYUxUa3pNU2ExeExtMmViMXI5djVYWGVzbDN0dG43VEtqS0I0UldMNGxOa3VJNQ?oc=5",
-        "matched_signals": []
+        "title": "Study: Discount chains' share of retail sales, store footprints to keep growing - Chain Store Age",
+        "source": "Chain Store Age",
+        "publication_date": "Mon, 16 Nov 2026 08:00:00 GMT",
+        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQY3JhelJ5SnFQUWJJVmFIVi1lT3dHZVJPVmx1QUo5d0pyNW1rWG9DRTl6bExXN2E4TVVsc2lScnBSbkpnM1Q1aV9nSTJNZDVZRWlZYk85UGVnalJOUUdyOUtUSWtOYTZJbmJ2ckpVUVo4VzljLU1CM3ZsdmVrTENOWnhZOTJ0Rkc0SHp1UjlDTjFHbVhQbTVQSEtiYUw?oc=5",
+        "matched_signals": [
+          "discount"
+        ]
       },
       {
         "title": "Dollar Tree Leads Value Retail Traffic Growth in July - Yahoo Finance",
@@ -272,17 +274,31 @@
         ]
       },
       {
-        "title": "Dollar Tree Pulls Ahead as Value Retail Remains Strong - Globest",
-        "source": "Globest",
-        "publication_date": "Thu, 27 Aug 2026 07:00:00 GMT",
-        "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNYXRfTDVCUnczZjFyTGFyQ2lvbGdrWUo4Wl9VNFBvMnRydVg4S0NTcks4TW9WSHVLVkhJRWw1cUtleV9FUDByN092WWxnYUdneE5hUEVMTjJZeGdIREdYX1Rnek0taDJSX0lmbDVTZUItWmQ1LTZXdXhQMzN5TndRa05EQUo1TlNaWklzSTQtTUhEcS01?oc=5",
+        "title": "Dollar Tree (DLTR): Why the Post-Family-Dollar Reset Matters More Than the Consumer-Stress Narrative - AlphaStreet",
+        "source": "AlphaStreet",
+        "publication_date": "Thu, 18 Jun 2026 07:00:00 GMT",
+        "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPV3A1ZGhCczdwUmdraGV3cVBlejFmaFU2Q3ljSks5SDg5Z2lZU0IwSXJaQm5SZ3hTaVZKTU10Ump1X1hXSTc2OEpnaUVwb3VIRnFuRzQ3a0lVckpRSjdZT3RCYkt0Zk9QeW9JSHhLQWZ3R0xkdmtsN1hLN0szdXRMMTQtQnduRm9KbjhsMnZnakwwY0RJWWk1bVlfWmR1NG1ITlFURFoxenBsLXY2YTFPRHBMMU5hbmxKN0FGYmFDYWhZRFdiLUHSAcsBQVVfeXFMUGZLd1RCbmQ1XzF2Wm9BNlJuZDIzTjhjWWZJUU9kd3hSNWM1QWVmdUVpSDJFZkRpQWo1NjlxMXZHN3o4bW5aaC0xY1k0U0tDc2Y4M3pWdWtDbW5YUG4yVnFjQTFqRUhvQjVJMTgwVVM2ejc1b0g0VFBjS1FXR2E4cXYyUGliZ2xXel9EYk80RmZNbUFwQmo2ZnZCaFZSdXJld0s0YmVIUFNGTzhOOU50aGRIQzFnZVI2UXRWVlJPcndoeHh3cjZEUWN4bHM?oc=5",
         "matched_signals": []
       },
       {
-        "title": "Dollar General Leads First-Half Visits, But Dollar Tree Rebounds in July - Store Brands",
-        "source": "Store Brands",
-        "publication_date": "Tue, 25 Aug 2026 07:00:00 GMT",
-        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQRUtlMkZFNkFtLVdTLTR2SzFiNG05LURId0diX1FFZDR5S29ZRS1WcDNPNVE1TXdrXzNDVXhDU3JrcTFqSERPYVRPX1hkQzd4ZWJRSUs3UldFbEhULXM0aGJQMnd1SnVwZlFNVkIyakg5V1Y1QW1Ca2o2NTNtbkF4MWpaTmRpbEZGczE5SWFXeDVCdw?oc=5",
+        "title": "Dollar Tree vs. Ross Stores: Which Retail Stock Has the Edge? - TradingView",
+        "source": "TradingView",
+        "publication_date": "Tue, 08 Dec 2026 17:56:00 GMT",
+        "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPUlppWUhIQXZ0OVpLQjlDdlN1VHhBX0twZFptWWFFeVhLV0tXU0g2eDlwVEhSU1FJU2s1X1BuaE9acFNWVlJ6S2plMmNjMmdwcEEzdUdkejh1VVpwQmVXV3o3RDBxcEUwcE1SSnlmSHgxMmQzUFNaajdra1VIbzRNWGtNZTRObS1VcHFjdnY5MzBqMWJER2pTcy1QU0pocWZKRVRjV2NBLWtOUFYzTGdNekVSNkk?oc=5",
+        "matched_signals": []
+      },
+      {
+        "title": "Dollar Tree (NASDAQ:DLTR) Prunes Weak Stores While Opening A Wave Of New Ones - Kalkine Media",
+        "source": "Kalkine Media",
+        "publication_date": "Fri, 11 Dec 2026 20:31:00 GMT",
+        "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNWkxHZ3hjTHJwa01LYW9NTV9vSUh4c2lwZG9QX2hDZUlReWQ3bi00X2FiRGhNTG53MnFFdDZKd2xxMUJwZEtJTkxIQjMzdTV6ZlRLUHNMRXUteTI2QUg4aVNQVk5EU3htSHEyZ0VsWkZET0wtRmQ1dy0yNzZYS3dRMGlYVU5odWtIQ1dEd3BlLTNVTGNia0xzV0t2ZUdqMFhaLVZrZE05V3U3SUwwMHZvbkVNZF9vUFU?oc=5",
+        "matched_signals": []
+      },
+      {
+        "title": "Why Is Dollar Tree Stock Up 31% in the Last 12 Months - TIKR.com",
+        "source": "TIKR.com",
+        "publication_date": "Tue, 08 Sep 2026 07:00:00 GMT",
+        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQM3Y1WFpwWWZwZXJMWDV0THVuUUd6UDJqOC1jOGZENHdNWkFOZThBV3FWM1c5MzZCQnFTYWMzNmUxNHY0bXBkbnMzOUJFdTRGdzJtQzZpVm1EbGYzZlhsYlZXQ3BLa2lyOFdjaXNyMUtUMl9LOHFLZEY1bWIxYk5lSHN2c2QwcHZya2pJRlFUb2lZQQ?oc=5",
         "matched_signals": []
       },
       {
@@ -291,22 +307,6 @@
         "publication_date": "Thu, 12 Mar 2026 07:00:00 GMT",
         "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOemMxNk9LcnZ5bDJEalZvTWNnWndpQS1Ob0ExcFVUVjVGblBwTjFZY1lHc3dkdldDV1hkeE9SNkN5dUF4VktOQ0RpZmFDN3FHTklwUHY1VG5CUzgwd3ZyVlZpcHVZX2VHZEZZQ1k4OTY2M0RyRmNXWEZ6Tkp3THQ4ODFTUGItV1FsQ1I3Nmw2emRFRVE0c0lFbW5ncUxVZjdCYzFmTDRFNFdURS11cVNRVklRT0k?oc=5",
         "matched_signals": []
-      },
-      {
-        "title": "Dollar General: Weak Consumer Sentiment Driving Low-Ticket Sales (NYSE:DG) - Seeking Alpha",
-        "source": "Seeking Alpha",
-        "publication_date": "Wed, 17 Jun 2026 07:00:00 GMT",
-        "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNUGpvOFhtZEFjZXNIWHNmWkw1YV9GTjluUUlKbnhPT0U4Nl9FaktHdldveTFDYnFkZ1JpYURFNUdOV1FCMmJ1dnl2R0M4clJhRzhRN1ZFUkpvT0ozWG8zX0JZQWRwQThZLVJtdzF2ck8xOWNXN3VnSU9sUXJlejMxcGlXaEw5VUF3ZF9xRGd1YW90RkpoMnp0RngxMl82aXhFZk02czU4VQ?oc=5",
-        "matched_signals": []
-      },
-      {
-        "title": "Best Dollar Store Stocks for 2026 and How to Invest - The Motley Fool",
-        "source": "The Motley Fool",
-        "publication_date": "Wed, 09 Sep 2026 07:00:00 GMT",
-        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOVUdFQmFCbmpGMjdrUlJFRF9tWWhkbE9NT3F1REdqNEFUQlhFazF1RllsRllHbmxFTHFEdkh2NFB4RUROTnZUX2N5WFpJTVdqRkttUjhoaUstdTZ4dnlqZE9oTUxyV2Q2NDQ0MWd5X2JDTmRaekl1UjFWQXVYRGcxWlNVOC1PXzc4NExUdE5YcWRMckRybTdWTmlOcW8?oc=5",
-        "matched_signals": [
-          "dollar store"
-        ]
       }
     ]
   },
@@ -879,6 +879,16 @@
         "2": 19.4,
         "3": 25.0,
         "4": 7.0
+      }
+    },
+    {
+      "generated_at": "2026-12-15T04:39:07Z",
+      "total_transmission_index": 75.0,
+      "phase_scores": {
+        "1": 25.0,
+        "2": 20.0,
+        "3": 25.0,
+        "4": 5.0
       }
     }
   ]

@@ -2,9 +2,13 @@
 
 import json
 import sys
+import tempfile
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 SEARCHES = {
     "US": {
@@ -1000,8 +1004,18 @@ def fetch_dispatches(country_code):
         rss_url(search),
         headers={"User-Agent": "VampiricIndexDispatchFetcher/1.0"},
     )
-    with urllib.request.urlopen(request, timeout=20) as response:
-        root = ET.fromstring(response.read())
+    root = None
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(request, timeout=20) as response:
+                root = ET.fromstring(response.read())
+            break
+        except urllib.error.HTTPError as error:
+            if error.code != 429 or attempt == 2:
+                raise
+            time.sleep(5 * (attempt + 1))
+    if root is None:
+        raise RuntimeError("Google News request ended without an RSS response")
 
     dispatches = []
     seen_headlines = set()
@@ -1038,11 +1052,39 @@ def print_dispatches(countries):
             print(f"    {dispatch['url']}")
 
 
+def write_json_atomic(path, payload):
+    """Replace the dispatch dataset only after a complete successful refresh."""
+    path = Path(path)
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False) as temp_file:
+        json.dump(payload, temp_file, indent=2, ensure_ascii=False)
+        temp_file.write("\n")
+        temp_path = Path(temp_file.name)
+    temp_path.replace(path)
+
+
+def select_countries(payload, top20_only):
+    """Return the requested country records without changing unselected dispatches."""
+    countries = payload.get("countries") if isinstance(payload, dict) else None
+    if not isinstance(countries, list):
+        raise ValueError("data.json must contain a countries array.")
+    if not top20_only:
+        return countries
+    roster = payload.get("metadata", {}).get("coverage_roster", {}).get("countries", [])
+    top20_codes = {item["country_code"] for item in roster if item.get("rank", 0) <= 20}
+    selected = [country for country in countries if country.get("country_code") in top20_codes]
+    if len(selected) != 20:
+        raise ValueError("data.json does not contain exactly 20 ranked countries for --top20")
+    return selected
+
+
 def main():
-    path = sys.argv[1] if len(sys.argv) == 2 else "data.json"
-    if len(sys.argv) > 2:
-        print("Usage: python3 fetch_dispatches.py [data.json]", file=sys.stderr)
+    arguments = sys.argv[1:]
+    top20_only = "--top20" in arguments
+    arguments = [argument for argument in arguments if argument != "--top20"]
+    if len(arguments) > 1:
+        print("Usage: python3 fetch_dispatches.py [data.json] [--top20]", file=sys.stderr)
         return 2
+    path = arguments[0] if arguments else "data.json"
 
     try:
         with open(path, encoding="utf-8") as data_file:
@@ -1051,14 +1093,16 @@ def main():
         print(f"Unable to load {path}: {error}", file=sys.stderr)
         return 1
 
-    countries = payload.get("countries") if isinstance(payload, dict) else None
-    if not isinstance(countries, list):
-        print("data.json must contain a countries array.", file=sys.stderr)
+    try:
+        countries = select_countries(payload, top20_only)
+    except ValueError as error:
+        print(error, file=sys.stderr)
         return 1
 
     errors = []
+    skipped = []
     fetched = {}
-    for country in countries:
+    for index, country in enumerate(countries):
         code = country.get("country_code") if isinstance(country, dict) else None
         if code not in SEARCHES:
             errors.append(f"Unsupported or missing country code: {code!r}")
@@ -1069,9 +1113,11 @@ def main():
             errors.append(f"{code}: unable to fetch RSS feed: {error}")
             continue
         if not dispatches:
-            errors.append(f"{code}: RSS feed contained no usable headlines")
+            skipped.append(code)
             continue
         fetched[code] = dispatches
+        if index < len(countries) - 1:
+            time.sleep(1)
 
     if errors:
         print("Dispatch update failed; data.json was not changed:", file=sys.stderr)
@@ -1080,17 +1126,19 @@ def main():
         return 1
 
     for country in countries:
-        country["acute_dispatch"] = fetched[country["country_code"]]
+        code = country["country_code"]
+        if code in fetched:
+            country["acute_dispatch"] = fetched[code]
 
     try:
-        with open(path, "w", encoding="utf-8") as data_file:
-            json.dump(payload, data_file, indent=2, ensure_ascii=False)
-            data_file.write("\n")
+        write_json_atomic(path, payload)
     except OSError as error:
         print(f"Unable to write {path}: {error}", file=sys.stderr)
         return 1
 
     print_dispatches(countries)
+    if skipped:
+        print("Retained prior dispatches because Google News returned no usable matches: " + ", ".join(skipped))
     return 0
 
 

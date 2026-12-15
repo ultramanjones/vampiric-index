@@ -19,6 +19,10 @@ class HouseholdCirculationV2Tests(unittest.TestCase):
         for key in v2.ORDER:
             self.assertTrue(self.definition["modules"][key]["label"])
 
+    def test_country_batches_bound_world_bank_request_size(self):
+        batches = list(v2.country_batches(["A", "B", "C", "D", "E"], size=2))
+        self.assertEqual(batches, [["A", "B"], ["C", "D"], ["E"]])
+
     def test_complete_scores_are_bounded_and_reproducible(self):
         complete = 0
         for country in self.payload["countries"]:

@@ -7,6 +7,8 @@ It preserves source dates and country-level provenance throughout.
 
 import json
 import sys
+import tempfile
+import time
 import urllib.parse
 import urllib.request
 from datetime import date
@@ -183,20 +185,34 @@ def score_module(key, value):
 
 
 def fetch_json(url):
+    """Fetch World Bank JSON with bounded retry for transient upstream timeouts."""
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(request, timeout=60) as response:
-        return json.load(response)
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(request, timeout=60) as response:
+                return json.load(response)
+        except (OSError, TimeoutError):
+            if attempt == 2:
+                raise
+            time.sleep(2 ** attempt)
+
+
+def country_batches(codes, size=40):
+    """Yield bounded batches so the World Bank endpoint does not time out on the full roster."""
+    for start in range(0, len(codes), size):
+        yield codes[start:start + size]
 
 
 def latest_indicator(iso3_codes, indicator, source_label, start_year=2020):
-    url = API.format(codes=";".join(iso3_codes), indicator=urllib.parse.quote(indicator))
-    payload = fetch_json(url)
-    rows = payload[1] if isinstance(payload, list) and len(payload) > 1 and payload[1] else []
     readings = {}
-    for row in rows:
-        code, value = row.get("countryiso3code"), row.get("value")
-        if code and value is not None and code not in readings:
-            readings[code] = {"value": value, "observation_year": int(row["date"]), "indicator_id": indicator, "source_label": source_label, "url": url}
+    for batch in country_batches(iso3_codes):
+        url = API.format(codes=";".join(batch), indicator=urllib.parse.quote(indicator))
+        payload = fetch_json(url)
+        rows = payload[1] if isinstance(payload, list) and len(payload) > 1 and payload[1] else []
+        for row in rows:
+            code, value = row.get("countryiso3code"), row.get("value")
+            if code and value is not None and code not in readings:
+                readings[code] = {"value": value, "observation_year": int(row["date"]), "indicator_id": indicator, "source_label": source_label, "url": url}
     return readings
 
 
@@ -269,6 +285,15 @@ def migrate_country(country, iso3, readings, retrieved_at):
     scorecards[SCORECARD_KEY] = v2
 
 
+def write_json_atomic(path, payload):
+    """Replace the scorecard dataset only after every source request succeeds."""
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False) as temp_file:
+        json.dump(payload, temp_file, indent=2, ensure_ascii=False)
+        temp_file.write("\n")
+        temp_path = Path(temp_file.name)
+    temp_path.replace(path)
+
+
 def main():
     path = Path(sys.argv[1]) if len(sys.argv) == 2 else Path("data.json")
     if len(sys.argv) > 2:
@@ -302,7 +327,7 @@ def main():
     }
     metadata["active_scorecard"] = SCORECARD_KEY
     metadata["score_method"] = "Household-circulation v2 is the active scorecard; legacy v1 remains available for comparison."
-    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    write_json_atomic(path, payload)
     complete = sum(c["scorecards"][SCORECARD_KEY]["status"] == "complete" for c in countries)
     print(f"Wrote v2 scorecards for {len(countries)} countries: {complete} complete, {len(countries) - complete} unavailable due to missing source inputs.")
     return 0
